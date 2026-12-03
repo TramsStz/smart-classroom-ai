@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3EFE6"/>
+      <stop offset="100%" stop-color="#E7EFE9"/>
+    </linearGradient>
+    <linearGradient id="deviceBody" x1="185" y1="85" x2="615" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF2EF"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="250" y1="225" x2="550" y2="375" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14362B"/>
+      <stop offset="100%" stop-color="#0D261E"/>
+    </linearGradient>
+    <filter id="softShadow" x="140" y="65" width="520" height="495" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#14362B" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="620" rx="28" fill="url(#bgGrad)"/>
+  <g stroke="#14362B" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="260" x2="800" y2="260"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="540" x2="800" y2="540"/>
+    <line x1="160" y1="0" x2="160" y2="620"/>
+    <line x1="400" y1="0" x2="400" y2="620"/>
+    <line x1="640" y1="0" x2="640" y2="620"/>
+  </g>
+
+  <circle cx="400" cy="300" r="220" fill="#15803D" fill-opacity="0.06"/>
+
+  <!-- Main Hub Enclosure -->
+  <g filter="url(#softShadow)">
+    <rect x="190" y="85" width="420" height="430" rx="34" fill="url(#deviceBody)" stroke="#D6DFD8" stroke-width="2"/>
+    <rect x="210" y="105" width="380" height="390" rx="24" fill="#FAFBF9" stroke="#E5EBE6" stroke-width="1.5"/>
+  </g>
+
+  <!-- HuskyLens Edge AI Camera Module (Top) -->
+  <rect x="265" y="128" width="270" height="82" rx="18" fill="#1E293B"/>
+  <circle cx="322" cy="169" r="24" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <circle cx="322" cy="169" r="13" fill="#14362B" stroke="#22C55E" stroke-width="2"/>
+  <circle cx="318" cy="165" r="4" fill="#A7F3D0"/>
+  <text x="364" y="160" fill="#9EE4B8" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">HUSKYLENS EDGE AI</text>
+  <text x="364" y="180" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700">Human Detected: YES</text>
+  <text x="364" y="198" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="600">UART2 9600bps · PDPA Safe</text>
+
+  <!-- OLED 0.96" Interactive 9-Menu UI -->
+  <rect x="245" y="228" width="310" height="146" rx="16" fill="url(#screenGrad)" stroke="#2D5A4A" stroke-width="1.5"/>
+  <text x="268" y="255" fill="#9EE4B8" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">OLED 0.96" UI · MENU 7/9</text>
+  <circle cx="530" cy="251" r="5" fill="#22C55E"/>
+  <text x="268" y="294" fill="#FFFFFF" font-family="sans-serif" font-size="23" font-weight="800">&gt; Override +30M</text>
+  <text x="268" y="320" fill="#CBE3D6" font-family="sans-serif" font-size="13" font-weight="500">AC: ON (25°C) · Lux: 480 lx</text>
+  <rect x="268" y="335" width="264" height="22" rx="7" fill="#1E4D3E"/>
+  <text x="280" y="350" fill="#FDE68A" font-family="sans-serif" font-size="11" font-weight="700">NAV (GPIO19) · SEL (GPIO23) · LINE SYNC</text>
+
+  <!-- Bottom Hardware Controls & IR / Buzzer -->
+  <circle cx="290" cy="422" r="24" fill="#14362B"/>
+  <text x="290" y="426" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">NAV</text>
+  <circle cx="355" cy="422" r="24" fill="#D97706"/>
+  <text x="355" y="426" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">SEL</text>
+
+  <rect x="405" y="395" width="150" height="24" rx="8" fill="#ECFDF5" stroke="#BBF7D0"/>
+  <circle cx="420" cy="407" r="4" fill="#15803D"/>
+  <text x="432" y="411" fill="#14362B" font-family="sans-serif" font-size="11" font-weight="700">IR 940nm + HX1838</text>
+
+  <rect x="405" y="425" width="150" height="24" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <circle cx="420" cy="437" r="4" fill="#D97706"/>
+  <text x="432" y="441" fill="#78350F" font-family="sans-serif" font-size="11" font-weight="700">Buzzer 60s Warning</text>
+
+  <text x="400" y="482" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">ESP32 DEVKIT 38-PIN · STAR POWER 5V 3A</text>
+</svg>

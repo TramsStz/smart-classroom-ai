@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Classroom AI — ระบบจัดการพลังงานอัจฉริยะในห้องเรียนด้วยปัญญาประดิษฐ์</title>
+  <meta name="description" content="ระบบจัดการพลังงานอัจฉริยะในห้องเรียนด้วย Edge AI Vision (DFRobot HuskyLens) ควบคุมแอร์ผ่านอินฟราเรด หน้าจอ OLED 9 เมนู และแจ้งเตือนผ่าน LINE Messaging API" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261203" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Smart Classroom AI Home" data-i18n-aria="brand.ariaHome">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brand.name">Smart Classroom AI</strong>
+          <small data-i18n="brand.sub">Edge AI Energy Control</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#problem-solution" data-i18n="nav.why">ทำไมต้อง Edge AI</a>
+        <a href="#workflow" data-i18n="nav.workflow">ขั้นตอนการทำงาน</a>
+        <a href="#gallery" data-i18n="nav.gallery">ภาพระบบ &amp; ฮาร์ดแวร์</a>
+        <a href="#specs" data-i18n="nav.specs">สเปก V1 &amp; แผน V2</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="th" aria-pressed="true">TH</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm open-contact-btn" data-i18n="nav.cta">ติดต่อ / นัดสาธิต</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#problem-solution" class="mobile-link" data-i18n="nav.why">ทำไมต้อง Edge AI</a>
+        <a href="#workflow" class="mobile-link" data-i18n="nav.workflow">ขั้นตอนการทำงาน</a>
+        <a href="#gallery" class="mobile-link" data-i18n="nav.gallery">ภาพระบบ &amp; ฮาร์ดแวร์</a>
+        <a href="#specs" class="mobile-link" data-i18n="nav.specs">สเปก V1 &amp; แผน V2</a>
+        <button type="button" class="btn btn-primary open-contact-btn drawer-cta" data-i18n="nav.cta">ติดต่อ / นัดสาธิต</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span data-i18n="hero.badge">Edge AI · Smart IR · LINE Alerts</span>
+          </span>
+
+          <h1 data-i18n="hero.title">หยุดปัญหาเปิดแอร์ทิ้งไว้ในห้องเรียน ด้วยกล้อง AI ตรวจจับบุคคลอัจฉริยะ</h1>
+          <p class="hero-lead" data-i18n="hero.subtitle">
+            ระบบจัดการพลังงานอัจฉริยะในห้องเรียนด้วย DFRobot HuskyLens (Edge AI Vision) แม่นยำกว่าเซนเซอร์ PIR ทั่วไปที่ไม่ตัดไฟผิดพลาดเมื่อนักเรียนนั่งนิ่ง พร้อมหน้าจอ OLED 9 เมนู เสียงเตือนล่วงหน้า 60 วินาที และแจ้งเตือนผ่าน LINE ทันที
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-accent open-contact-btn">
+              <span data-i18n="hero.ctaPrimary">นัดสาธิตและดูต้นแบบ V1</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+            <a href="#workflow" class="btn btn-secondary" data-i18n="hero.ctaSecondary">ดูขั้นตอนการทำงาน</a>
+          </div>
+
+          <div class="hero-trust-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span data-i18n="hero.note">PDPA Safe 100%: ประมวลผลภาพบนชิป HuskyLens และลบทิ้งทันที ไม่มีการบันทึกภาพหรือส่งวิดีโอขึ้นคลาวด์</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-media-frame">
+            <img src="assets/photos/hero-oled-status.jpg" alt="ภาพจริงจากต้นแบบ Smart Classroom AI แสดงหน้าจอ OLED ขณะตรวจจับบุคคลและควบคุมแอร์" data-i18n-alt="hero.imgAlt" width="720" height="540" />
+            <div class="hero-stat-bar">
+              <span class="hero-stat-label" data-i18n="hero.statLabel">ภาพถ่ายจากต้นแบบ V1 จริง</span>
+              <strong class="hero-stat-value">&lt; 2% <span data-i18n="hero.statUnit">เป้าหมาย False Negative</span></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Editorial Metrics Strip (Unified Band) -->
+    <section class="metrics-strip" aria-label="Key system benchmarks">
+      <div class="container">
+        <div class="metrics-band">
+          <article class="metric-item">
+            <span class="metric-value">&lt; 2%</span>
+            <h2 class="metric-title" data-i18n="metrics.m1Title">เป้าหมาย False Negative</h2>
+            <p class="metric-desc" data-i18n="metrics.m1Desc">กล้อง Edge AI ตรวจจับระยะ 2–8 ม. ไม่ตัดแอร์ขณะนักเรียนนั่งนิ่ง</p>
+          </article>
+          <article class="metric-item">
+            <span class="metric-value">60 วิ</span>
+            <h2 class="metric-title" data-i18n="metrics.m2Title">เสียงเตือนก่อนตัดแอร์</h2>
+            <p class="metric-desc" data-i18n="metrics.m2Desc">Active Buzzer เตือนทุก 2 วิ และ 1 วิ พร้อมปุ่มกด Override +30M</p>
+          </article>
+          <article class="metric-item">
+            <span class="metric-value">9 เมนู</span>
+            <h2 class="metric-title" data-i18n="metrics.m3Title">หน้าจอ OLED โต้ตอบได้</h2>
+            <p class="metric-desc" data-i18n="metrics.m3Desc">ตั้งค่าเวลา อุณหภูมิ และเรียนรู้รหัสรีโมทสากลลง NVS Flash</p>
+          </article>
+          <article class="metric-item">
+            <span class="metric-value">V2 Plan</span>
+            <h2 class="metric-title" data-i18n="metrics.m4Title">ไร้สาย 2 โหนด + Closed-Loop</h2>
+            <p class="metric-desc" data-i18n="metrics.m4Desc">ESP-NOW (&lt;10ms) พร้อมเซนเซอร์ลมและอุณหภูมิยืนยันปิดแอร์</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Problem vs Solution -->
+    <section class="section" id="problem-solution">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="problem.kicker">จุดเปลี่ยนจากระบบเดิมสู่ Smart Classroom</span>
+          <h2 data-i18n="problem.title">แก้ทั้งปัญหา PIR ตัดพลาด และข้อจำกัดการเดินสายไฟในโรงเรียนจริง</h2>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="compare-card compare-problem">
+            <div class="compare-badge problem-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="15" y1="9" x2="9" y2="15" />
+                <line x1="9" y1="9" x2="15" y2="15" />
+              </svg>
+              <span data-i18n="problem.beforeTag">ข้อจำกัดของวิธีเดิม &amp; PIR ทั่วไป</span>
+            </div>
+            <h3 data-i18n="problem.beforeTitle">ตัดไฟขณะนั่งเรียนนิ่ง หรือเปิดแอร์ทิ้งไว้ไม่มีคนรู้</h3>
+            <ul class="compare-list">
+              <li data-i18n="problem.before1">เซนเซอร์ PIR ตรวจจับเฉพาะการเคลื่อนไหว มักตัดไฟเมื่อนักเรียนนั่งฟังบรรยายหรือทำข้อสอบนิ่งๆ</li>
+              <li data-i18n="problem.before2">เปิดแอร์ทิ้งไว้หลังเลิกคาบโดยที่ผู้ดูแลอาคารไม่มีข้อมูลแจ้งเตือนแบบเรียลไทม์</li>
+              <li data-i18n="problem.before3">โรงเรียนไม่สามารถเจาะเดินสายไฟ 220V จากตู้เบรกเกอร์ได้ง่าย และสัญญาณรีโมทอาจถูกบัง</li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-solution">
+            <div class="compare-badge solution-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span data-i18n="problem.afterTag">ทางออกของ Smart Classroom AI</span>
+            </div>
+            <h3 data-i18n="problem.afterTitle">ตรวจจับใบหน้า/ร่างกายด้วย Edge AI + ยืนยันปิดแอร์ไร้สาย</h3>
+            <ul class="compare-list">
+              <li data-i18n="problem.after1">กล้อง DFRobot HuskyLens ตรวจจับคนได้แม้นั่งนิ่ง พร้อมระบบเรียนรู้รหัสรีโมทแอร์ทุกรุ่น (NVS Flash)</li>
+              <li data-i18n="problem.after2">Buzzer เตือน 60 วินาทีสุดท้าย + หน้าจอ OLED กด Override +30M และแจ้งเตือนผ่าน LINE OA</li>
+              <li data-i18n="problem.after3">แผน V2 แยกโหนดไร้สาย ESP-NOW (&lt;10ms) จ่อยิง IR ที่ปากแอร์ 100% พร้อมเซนเซอร์ยืนยันปิดสนิท</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Step Showcase -->
+    <section class="section section-tinted" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="workflow.kicker">ขั้นตอนการทำงานของระบบ (Interactive Showcase)</span>
+          <h2 data-i18n="workflow.title">คลิกดูการทำงานทีละขั้น ตั้งแต่กล้อง AI ตรวจจับจนถึงแจ้งเตือน LINE</h2>
+          <p class="section-subtitle" data-i18n="workflow.subtitle">เลือกแต่ละขั้นตอนด้านซ้ายเพื่อดูการทำงานของฮาร์ดแวร์และซอฟต์แวร์จริง</p>
+        </div>
+
+        <div class="workflow-showcase">
+          <div class="step-tabs" role="tablist" aria-label="Workflow Steps">
+            <button type="button" class="step-tab is-active" role="tab" aria-selected="true" data-step="0" id="tab-step-0">
+              <span class="step-num">01</span>
+              <span class="step-tab-text">
+                <strong data-i18n="workflow.s1Title">1. ตรวจจับด้วยกล้อง Edge AI &amp; วัดแสง</strong>
+                <small data-i18n="workflow.s1Short">HuskyLens (UART2) + BH1750 (I2C) ไม่เก็บภาพ</small>
+              </span>
+            </button>
+
+            <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="1" id="tab-step-1">
+              <span class="step-num">02</span>
+              <span class="step-tab-text">
+                <strong data-i18n="workflow.s2Title">2. นับถอยหลัง &amp; เตือนภัยล่วงหน้า 60 วิ</strong>
+                <small data-i18n="workflow.s2Short">Non-blocking millis() + Buzzer + Override +30M</small>
+              </span>
+            </button>
+
+            <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="2" id="tab-step-2">
+              <span class="step-num">03</span>
+              <span class="step-tab-text">
+                <strong data-i18n="workflow.s3Title">3. ยิง IR ปิดแอร์ &amp; ยืนยันแบบวงปิด (V2)</strong>
+                <small data-i18n="workflow.s3Short">2N2222 940nm + NVS Raw IR + ESP-NOW ACK</small>
+              </span>
+            </button>
+
+            <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="3" id="tab-step-3">
+              <span class="step-num">04</span>
+              <span class="step-tab-text">
+                <strong data-i18n="workflow.s4Title">4. แจ้งเตือน LINE OA &amp; วัดผลคุ้มทุน ROI</strong>
+                <small data-i18n="workflow.s4Short">LINE Messaging API + เปรียบเทียบ kWh รายสัปดาห์</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="step-stage" role="tabpanel" aria-labelledby="tab-step-0" id="step-panel">
+            <div class="step-stage-media">
+              <img id="step-image" src="assets/placeholders/step-1-detect.svg" alt="ขั้นตอนที่ 1: ตรวจจับด้วยกล้อง Edge AI DFRobot HuskyLens และเซนเซอร์แสง BH1750" width="720" height="480" />
+            </div>
+            <div class="step-stage-body">
+              <div class="step-stage-meta">
+                <span class="step-pill" id="step-badge">STEP 01 / 04</span>
+                <div class="step-arrows">
+                  <button type="button" class="icon-btn" id="step-prev" aria-label="Previous step" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-btn" id="step-next" aria-label="Next step">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M9 18l6-6-6-6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <h3 id="step-heading">ตรวจจับด้วยกล้อง Edge AI (DFRobot HuskyLens) &amp; วัดแสง</h3>
+              <p id="step-description">
+                กล้อง AI สื่อสารผ่าน UART2 (9600 bps) เพื่อตรวจจับใบหน้าและร่างกายมนุษย์ระยะ 2–8 เมตร ร่วมกับเซนเซอร์แสง BH1750 (I2C) โดยประมวลผลภาพบนชิปและลบทิ้งทันที (PDPA Safe)
+              </p>
+              <div class="step-highlight-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span id="step-highlight">ผลลัพธ์: ไม่ตัดไฟผิดพลาดเมื่อนักเรียนนั่งนิ่ง เป้าหมาย False Negative &lt; 2%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Real Prototype Gallery with Lightbox -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="gallery.kicker">ภาพจริงจากต้นแบบ V1</span>
+          <h2 data-i18n="gallery.title">ชมการทำงานจริงของตัวเครื่อง หน้าจอ OLED วงจรภายใน และ LINE</h2>
+          <p class="section-subtitle" data-i18n="gallery.subtitle">คลิกที่แต่ละภาพเพื่อขยายดูรายละเอียดการทำงานจริงของอุปกรณ์แต่ละส่วน</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-card" data-gallery-index="0">
+            <div class="gallery-thumb">
+              <img src="assets/photos/v1-enclosure-power.jpg" alt="กล่องตัวเครื่องพิมพ์ 3 มิติ V1 พร้อมขั้วจ่ายไฟ DC และชุดควบคุม ESP32 ภายใน" data-i18n-alt="gallery.g1Alt" width="720" height="500" />
+              <span class="zoom-pill" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </span>
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-tag" data-i18n="gallery.g1Tag">ตัวเครื่อง &amp; จ่ายไฟ</span>
+              <h3 data-i18n="gallery.g1Title">กล่อง 3D-Printed ต้นแบบ V1 และขั้วจ่ายไฟ DC</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-index="1">
+            <div class="gallery-thumb">
+              <img src="assets/photos/v1-oled-boot.jpg" alt="หน้าจอ OLED แสดงสถานะ Booting System และ Connecting Wi-Fi หลังเสียบไฟ" data-i18n-alt="gallery.g2Alt" width="720" height="500" />
+              <span class="zoom-pill" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </span>
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-tag" data-i18n="gallery.g2Tag">บูตระบบ &amp; Wi-Fi</span>
+              <h3 data-i18n="gallery.g2Title">หน้าจอ OLED เริ่มระบบและเชื่อมต่อ Wi-Fi</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-index="2">
+            <div class="gallery-thumb">
+              <img src="assets/photos/v1-oled-menu.jpg" alt="หน้าจอ OLED แสดงเมนูโต้ตอบ Turn OFF AC, Learn Remote IR และ Set Off-Timeout" data-i18n-alt="gallery.g3Alt" width="720" height="500" />
+              <span class="zoom-pill" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </span>
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-tag" data-i18n="gallery.g3Tag">หน้าจอเมนู OLED</span>
+              <h3 data-i18n="gallery.g3Title">เมนูควบคุม &amp; โหมดเรียนรู้รหัสรีโมทแอร์</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-index="3">
+            <div class="gallery-thumb">
+              <img src="assets/photos/v1-ir-learning.jpg" alt="โมดูลรับสัญญาณอินฟราเรด HX1838 ติดไฟสีแดงขณะดักจับรหัสรีโมทแอร์" data-i18n-alt="gallery.g4Alt" width="720" height="500" />
+              <span class="zoom-pill" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </span>
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-tag" data-i18n="gallery.g4Tag">เรียนรู้รีโมท IR</span>
+              <h3 data-i18n="gallery.g4Title">โมดูล HX1838 รับคลื่นสัญญาณจากรีโมทแอร์จริง</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-index="4">
+            <div class="gallery-thumb">
+              <img src="assets/photos/v1-esp32-internal.jpg" alt="ภาพภายในกล่องควบคุมแสดงบอร์ด ESP32 การเดินสายไฟ และปุ่มกด 2 ปุ่มข้างกล่อง" data-i18n-alt="gallery.g5Alt" width="720" height="500" />
+              <span class="zoom-pill" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </span>
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-tag" data-i18n="gallery.g5Tag">วงจรภายในกล่อง</span>
+              <h3 data-i18n="gallery.g5Title">บอร์ด ESP32 ไฟสถานะ และการต่อสายเข้าปุ่มควบคุม</h3>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card" data-gallery-index="5">
+            <div class="gallery-thumb">
+              <img src="assets/photos/v1-line-alerts.jpg" alt="หน้าต่าง LINE แสดงข้อความแจ้งเตือนเปิด-ปิดแอร์และสถานะพร้อมทำงานจากระบบ" data-i18n-alt="gallery.g6Alt" width="720" height="500" />
+              <span class="zoom-pill" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+              </span>
+            </div>
+            <div class="gallery-caption">
+              <span class="gallery-tag" data-i18n="gallery.g6Tag">แจ้งเตือน LINE</span>
+              <h3 data-i18n="gallery.g6Title">ข้อความแจ้งเตือนสถานะและเปิด-ปิดแอร์ผ่าน LINE</h3>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Engineering Specs, V1->V2 Roadmap & Team -->
+    <section class="section section-tinted" id="specs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="specs.kicker">สถาปัตยกรรมทางวิศวกรรมและแผนพัฒนา</span>
+          <h2 data-i18n="specs.title">เจาะลึกฮาร์ดแวร์ระยะที่ 1 (V1) สู่ระบบไร้สาย 2 โหนด (V2)</h2>
+          <p class="section-subtitle" data-i18n="specs.subtitle">เลือกดูรายละเอียด Pinout, เมนู OLED, การแก้ปัญหาทางวิศวกรรม และแผนยกระดับสู่การแข่งขันระดับประเทศ</p>
+        </div>
+
+        <div class="specs-team-grid">
+          <article class="info-panel arch-panel">
+            <div class="arch-tabs" role="tablist" aria-label="Technical specifications tabs">
+              <button type="button" class="arch-tab is-active" role="tab" aria-selected="true" data-arch="pinout" data-i18n="specs.tabPinout">V1 Pinout</button>
+              <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="firmware" data-i18n="specs.tabFirmware">OLED 9 เมนู</button>
+              <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="v2" data-i18n="specs.tabV2">แผน V2 2-Node</button>
+              <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="fixes" data-i18n="specs.tabFixes">วิศวกรรมที่แก้</button>
+            </div>
+            <h3 class="arch-panel-title" id="arch-title">ระยะที่ 1: ระบบจ่ายไฟ Star Topology &amp; พินเชื่อมต่อ ESP32 (38-Pin)</h3>
+            <p class="arch-panel-lead" id="arch-lead"></p>
+            <dl class="spec-list" id="arch-list"></dl>
+          </article>
+
+          <article class="info-panel roadmap-panel">
+            <span class="section-kicker" data-i18n="roadmap.kicker">แผนพัฒนาและตัวชี้วัดความสำเร็จ (KPIs)</span>
+            <h3 class="roadmap-heading" data-i18n="roadmap.title">จากต้นแบบใช้งานจริง สู่ระบบระดับประเทศ</h3>
+
+            <div class="roadmap-card roadmap-done">
+              <div class="roadmap-badge" data-i18n="roadmap.v1Badge">ระยะที่ 1: พัฒนาสำเร็จแล้ว</div>
+              <h4 data-i18n="roadmap.v1Title">V1 Integrated Single-Node Prototype</h4>
+              <p data-i18n="roadmap.v1Desc">ESP32 + HuskyLens + ระบบจ่ายไฟ Star Topology (5V 2–3A + 1000µF) + จอ OLED 9 เมนู + บันทึกรีโมทใน NVS Flash + แจ้งเตือน LINE Messaging API</p>
+            </div>
+
+            <div class="roadmap-card roadmap-next">
+              <div class="roadmap-badge roadmap-badge-amber" data-i18n="roadmap.v2Badge">ระยะที่ 2: แผนยกระดับ</div>
+              <h4 data-i18n="roadmap.v2Title">V2 Distributed 2-Node Wireless Architecture</h4>
+              <p data-i18n="roadmap.v2Desc">แยกโหนดผนัง (Wall Hub) และโหนดปากแอร์ (ESP32-C3) สื่อสารผ่าน ESP-NOW (&lt;10ms) พร้อมยืนยันปิดแอร์แบบวงปิด (Reed/Limit Switch + DS18B20) และ Deep Sleep นอกเวลาเรียน</p>
+            </div>
+
+            <div class="validation-box">
+              <strong data-i18n="roadmap.valTitle">ตัวชี้วัดการทดสอบจริง (Validation Metrics)</strong>
+              <ul>
+                <li data-i18n="roadmap.val1">ความแม่นยำระยะ 2–8 ม. อัตราตัดไฟผิดพลาด (False Negative) &lt; 2%</li>
+                <li data-i18n="roadmap.val2">ระบบ Closed-Loop ตรวจจับสิ่งกีดขวาง ยิงซ้ำ และแจ้ง LINE สำเร็จ 100%</li>
+                <li data-i18n="roadmap.val3">เปรียบเทียบหน่วยไฟ kWh รายสัปดาห์เพื่อคำนวณจุดคุ้มทุน (ROI)</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <article class="info-panel team-strip-panel">
+          <div class="team-strip-header">
+            <div>
+              <span class="section-kicker" data-i18n="team.kicker">ผู้พัฒนาโครงงาน</span>
+              <h3 class="team-strip-title" data-i18n="team.title">ขอบเขตความรับผิดชอบและบทบาทในโครงงาน</h3>
+            </div>
+            <p class="team-intro" data-i18n="team.intro">
+              พัฒนาและทดสอบระบบต้นแบบ V1 ร่วมกับการออกแบบสถาปัตยกรรมไร้สาย V2 เพื่อเตรียมความพร้อมสู่การใช้งานจริงในสถานศึกษาและการประกวดโครงงาน
+            </p>
+          </div>
+          <div class="team-cards team-cards-horizontal">
+            <div class="team-chip">
+              <span class="team-avatar" aria-hidden="true">HW</span>
+              <div>
+                <strong data-i18n="team.m1Name">ฝ่ายฮาร์ดแวร์และวงจรไฟฟ้า</strong>
+                <small data-i18n="team.m1Role">ESP32, Star Power 5V &amp; IR 940nm</small>
+              </div>
+            </div>
+            <div class="team-chip">
+              <span class="team-avatar" aria-hidden="true">AI</span>
+              <div>
+                <strong data-i18n="team.m2Name">ฝ่าย Edge AI และเฟิร์มแวร์</strong>
+                <small data-i18n="team.m2Role">HuskyLens, Non-blocking UI &amp; LINE API</small>
+              </div>
+            </div>
+            <div class="team-chip">
+              <span class="team-avatar" aria-hidden="true">QA</span>
+              <div>
+                <strong data-i18n="team.advisorName">ที่ปรึกษาและการทดสอบภาคสนาม</strong>
+                <small data-i18n="team.advisorRole">Classroom Benchmark &amp; ROI Validation</small>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Final Commercial CTA -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-copy">
+            <span class="cta-kicker" data-i18n="cta.kicker">พร้อมทดลองติดตั้งหรือชมการสาธิตระบบจริง?</span>
+            <h2 data-i18n="cta.title">เปลี่ยนห้องเรียนธรรมดาให้ประหยัดไฟอย่างแม่นยำและตรวจสอบได้</h2>
+            <p data-i18n="cta.subtitle">
+              นัดหมายทีมงานเพื่อชมการสาธิตต้นแบบ V1 ศึกษาสถาปัตยกรรม V2 หรือทดสอบติดตั้งในห้องเรียนนำร่อง
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn btn-amber open-contact-btn" data-i18n="cta.btnPrimary">ติดต่อทีมงาน / นัดสาธิต</button>
+            <a href="#workflow" class="btn btn-outline-light" data-i18n="cta.btnSecondary">ทบทวนขั้นตอนทำงาน</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copy">© 2026 Smart Classroom Energy Management System. โครงงานระบบจัดการพลังงานอัจฉริยะในห้องเรียน</p>
+      <a href="#top" class="back-top" data-i18n="footer.top">กลับขึ้นด้านบน</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Close image preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <div>
+          <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
+          <h3 id="lightbox-title">Image Title</h3>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Previous image">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Next image">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact / Book Demo Modal -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="contact-dialog">
+      <button type="button" class="modal-close" id="contact-close" aria-label="Close contact dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <span class="section-kicker" data-i18n="modal.kicker">นัดหมายสาธิตระบบ &amp; สอบถามข้อมูล</span>
+      <h3 id="contact-modal-title" data-i18n="modal.title">ขอรับการสาธิต Smart Classroom AI</h3>
+      <p class="modal-desc" data-i18n="modal.desc">
+        กรอกข้อมูลเบื้องต้นเพื่อนัดหมายสาธิตต้นแบบ V1 หรือติดต่อทีมโครงงานได้ทางอีเมลด้านล่าง
+      </p>
+
+      <form id="demo-form" class="demo-form" novalidate>
+        <div class="form-field">
+          <label for="inq-name" data-i18n="modal.nameLabel">ชื่อผู้ติดต่อ / สถานศึกษา</label>
+          <input type="text" id="inq-name" name="name" required placeholder="เช่น อาจารย์สมชาย · โรงเรียนสาธิต" data-i18n-placeholder="modal.namePlaceholder" />
+        </div>
+        <div class="form-field">
+          <label for="inq-contact" data-i18n="modal.contactLabel">อีเมลสำหรับติดต่อกลับ</label>
+          <input type="email" id="inq-contact" name="contact" required placeholder="name@school.ac.th" data-i18n-placeholder="modal.contactPlaceholder" />
+        </div>
+        <div class="form-field">
+          <label for="inq-note" data-i18n="modal.noteLabel">จำนวนห้องเรียน / ข้อความเพิ่มเติม (ไม่บังคับ)</label>
+          <textarea id="inq-note" name="note" rows="2" placeholder="ระบุจำนวนห้องหรือรายละเอียดที่สนใจทดสอบ" data-i18n-placeholder="modal.notePlaceholder"></textarea>
+        </div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="modal.submitBtn">ส่งคำขอนัดสาธิต</button>
+      </form>
+
+      <div class="contact-divider"><span data-i18n="modal.orDirect">หรือติดต่อทางอีเมลโดยตรง</span></div>
+
+      <div class="contact-methods">
+        <div class="contact-row">
+          <div>
+            <small data-i18n="modal.emailLabel">อีเมลติดต่อโครงงาน</small>
+            <strong id="copy-email-value"><a href="mailto:martymarty.support@gmail.com">martymarty.support@gmail.com</a></strong>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="copy-email-value" data-i18n="modal.copyBtn">คัดลอก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js?v=20261203"></script>
+  <script src="app.js?v=20261203"></script>
+</body>
+</html>

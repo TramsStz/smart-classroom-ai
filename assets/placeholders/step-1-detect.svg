@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <rect width="720" height="480" rx="20" fill="#F6F3EC"/>
+  <rect x="36" y="36" width="648" height="408" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="76" y="88" width="568" height="266" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="6 4"/>
+  <!-- HuskyLens Camera Unit -->
+  <rect x="285" y="64" width="150" height="44" rx="12" fill="#14362B"/>
+  <circle cx="322" cy="86" r="10" fill="#22C55E" fill-opacity="0.3" stroke="#22C55E" stroke-width="2"/>
+  <text x="342" y="90" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">HuskyLens AI</text>
+  <!-- Vision FOV cone -->
+  <path d="M360 108 L145 320 H575 Z" fill="#15803D" fill-opacity="0.07"/>
+  <line x1="360" y1="108" x2="145" y2="320" stroke="#15803D" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="360" y1="108" x2="575" y2="320" stroke="#15803D" stroke-width="2" stroke-dasharray="5 5"/>
+  <!-- Bounding boxes (Face/Body detection even when still) -->
+  <rect x="195" y="205" width="84" height="84" rx="8" stroke="#15803D" stroke-width="2.5" fill="#ECFDF5" fill-opacity="0.7"/>
+  <text x="237" y="252" text-anchor="middle" fill="#14362B" font-family="sans-serif" font-size="12" font-weight="800">ID:1 Still</text>
+  <rect x="325" y="215" width="84" height="84" rx="8" stroke="#15803D" stroke-width="2.5" fill="#ECFDF5" fill-opacity="0.7"/>
+  <text x="367" y="262" text-anchor="middle" fill="#14362B" font-family="sans-serif" font-size="12" font-weight="800">ID:2 Body</text>
+  <rect x="455" y="205" width="84" height="84" rx="8" stroke="#D97706" stroke-width="2.5" fill="#FFFBEB" fill-opacity="0.8"/>
+  <text x="497" y="252" text-anchor="middle" fill="#92400E" font-family="sans-serif" font-size="12" font-weight="800">Servo Scan</text>
+  <!-- Bottom Telemetry -->
+  <rect x="76" y="374" width="178" height="44" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="165" y="401" text-anchor="middle" fill="#14362B" font-family="sans-serif" font-size="12" font-weight="700">UART2 9600 (16/17)</text>
+  <rect x="271" y="374" width="178" height="44" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="360" y="401" text-anchor="middle" fill="#92400E" font-family="sans-serif" font-size="12" font-weight="700">BH1750 Lux (0x23)</text>
+  <rect x="466" y="374" width="178" height="44" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="555" y="401" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="700">PDPA: Edge Only</text>
+</svg>

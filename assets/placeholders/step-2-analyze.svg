@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <rect width="720" height="480" rx="20" fill="#F6F3EC"/>
+  <rect x="36" y="36" width="648" height="408" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <!-- Non-blocking millis() Logic Block -->
+  <rect x="74" y="88" width="175" height="62" rx="12" fill="#ECFDF5" stroke="#86EFAC"/>
+  <text x="161" y="116" text-anchor="middle" fill="#14362B" font-family="sans-serif" font-size="13" font-weight="800">Timeout Preset</text>
+  <text x="161" y="136" text-anchor="middle" fill="#15803D" font-family="sans-serif" font-size="12" font-weight="600">5 / 10 / 15 / 20 / 30m</text>
+
+  <rect x="74" y="198" width="175" height="62" rx="12" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="161" y="226" text-anchor="middle" fill="#92400E" font-family="sans-serif" font-size="13" font-weight="800">60s Pre-Warning</text>
+  <text x="161" y="246" text-anchor="middle" fill="#78350F" font-family="sans-serif" font-size="12" font-weight="600">Beep 2s -&gt; 1s (GPIO18)</text>
+
+  <rect x="74" y="308" width="175" height="62" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="161" y="336" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="13" font-weight="800">Manual Override</text>
+  <text x="161" y="356" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">NAV / SEL +30M (19/23)</text>
+
+  <path d="M249 119 L308 220" stroke="#15803D" stroke-width="2.5"/>
+  <path d="M249 229 L308 229" stroke="#D97706" stroke-width="2.5"/>
+  <path d="M249 339 L308 242" stroke="#64748B" stroke-width="2.5"/>
+
+  <!-- ESP32 Non-Blocking Core -->
+  <rect x="308" y="142" width="160" height="176" rx="20" fill="#14362B"/>
+  <rect x="324" y="164" width="128" height="40" rx="8" fill="#1E4D3E"/>
+  <text x="388" y="189" text-anchor="middle" fill="#9EE4B8" font-family="sans-serif" font-size="12" font-weight="700">NON-BLOCKING</text>
+  <text x="388" y="236" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="800">millis() Loop</text>
+  <text x="388" y="262" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="12" font-weight="600">UI + AI + Buzzer</text>
+  <text x="388" y="282" text-anchor="middle" fill="#CBE3D6" font-family="sans-serif" font-size="11" font-weight="600">Zero Freeze</text>
+
+  <path d="M468 230 L515 230" stroke="#14362B" stroke-width="3"/>
+  <polygon points="515,223 529,230 515,237" fill="#14362B"/>
+
+  <rect x="530" y="160" width="122" height="140" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="591" y="204" text-anchor="middle" fill="#92400E" font-family="sans-serif" font-size="12" font-weight="700">VERIFIED</text>
+  <text x="591" y="234" text-anchor="middle" fill="#14362B" font-family="sans-serif" font-size="15" font-weight="800">No People</text>
+  <text x="591" y="256" text-anchor="middle" fill="#14362B" font-family="sans-serif" font-size="14" font-weight="700">&amp; No Override</text>
+  <text x="591" y="280" text-anchor="middle" fill="#D97706" font-family="sans-serif" font-size="12" font-weight="700">-&gt; Fire IR OFF</text>
+</svg>
